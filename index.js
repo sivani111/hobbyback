@@ -14,7 +14,10 @@ app.use("/api/hobby", hobbyroute);
 // Configuration
 const PORT = process.env.PORT || 8080;
 const mongoURI = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/mydb";
-
+// Welcome route
+app.get("/", (req, res) => {
+  res.send("Hobby API is running! Access data at /api/hobby/showhobby");
+});
 // Database Connection
 mongoose
   .connect(mongoURI)
